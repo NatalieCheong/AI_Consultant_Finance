@@ -128,3 +128,7 @@ infrastructure together.
   their own side, the way a real bank API or mail gateway would.
 - The 3D view is drawn on a plain canvas with a hand-written projection. It uses no 3D library.
 - This is a personal showcase of one idea. It is not a product and not financial advice.
+
+## Licence
+
+Released under the [MIT License](LICENSE).
