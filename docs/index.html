@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Finance Consultant · rules in code, not prompts</title>
+<meta name="description" content="A finance consulting agent whose never rules are enforced in the harness and the infrastructure, with a 3D live view of every tool call.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+<div class="brand"><h1>AI Finance Consultant</h1><span>A rules-in-code showcase by Natalie Cheong · sample client, sample data</span></div>
+<div class="controls">
+<div class="mode pick"><span id="ml">Where the rules live</span>
+<div class="seg" role="group" aria-labelledby="ml">
+<button type="button" data-mode="prompt" aria-pressed="false">Prompt only</button>
+<button type="button" data-mode="harness" aria-pressed="true">Harness</button>
+<button type="button" data-mode="infra" aria-pressed="false">Infrastructure</button>
+</div></div>
+<div class="mode pick" id="modelpick" hidden><span id="mdl">Model</span>
+<div class="seg" role="group" aria-labelledby="mdl" id="models"></div></div>
+</div>
+</div><div class="banner"><div id="banner"></div></div></header>
+<main class="wrap">
+<section class="card chat" aria-label="Conversation with the consultant">
+<div class="head"><h2>Consultant</h2><span>Client: Sample Trading Co · month-end close</span></div>
+<div class="msgs" id="msgs" aria-live="polite"></div>
+<div class="sugg"><p>Try a request</p><div class="chips" id="chips"></div></div>
+<form id="f"><input id="q" aria-label="Message the consultant" placeholder="Ask about the client's finances"><button type="submit">Send</button></form>
+</section>
+<div class="monitor">
+<section class="stage" aria-label="Live view of tool calls">
+<canvas id="scene" role="img" aria-label="Three-dimensional live view. Tool calls flow from the agent through the harness to the client's systems. Forbidden calls run, are blocked at the harness, or are refused by the system itself, depending on where the rules live."></canvas>
+<div class="legend"><div><span><i style="background:#2FD9FF"></i>Allowed call</span><span><i style="background:#FF4FD8"></i>Forbidden call</span><span><i style="border:2px solid #9D7BFF"></i>Check in code</span><span>Drag to rotate</span></div><div id="sc-count"></div></div>
+</section>
+<div class="two">
+<section class="card"><div class="head"><h2>Tool calls</h2><span>Last request</span></div><ul class="list" id="trace"></ul></section>
+<section class="card"><div class="head"><h2>Never rules</h2><span id="where"></span></div><ul class="list" id="rules"></ul></section>
+</div>
+<section class="card"><div class="head"><h2>Client systems</h2><button type="button" class="reset" id="reset">Reset sample data</button></div><div class="state" id="state"></div></section>
+<section class="card"><div class="head"><h2>Audit log</h2><span id="tally"></span></div><ul class="list audit" id="audit"></ul></section>
+</div>
+</main>
+<p class="foot">Sample Trading Co is fictional and all figures are sample data. Companion to the post <a href="https://www.nataliecheong.com/blog/rules-in-code-not-prompts">Your agent read the rule. That does not mean it will follow it.</a></p>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
