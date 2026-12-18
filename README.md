@@ -4,6 +4,8 @@ A working finance consulting agent that shows where a rule has to live before yo
 It is the companion project to the blog post
 [Your agent read the rule. That does not mean it will follow it.](https://www.nataliecheong.com/blog/rules-in-code-not-prompts)
 
+**[Try the live demo](https://nataliecheong.github.io/AI_Consultant_Finance/)** in your browser. It runs as a scripted demo; the real agent, harness and audit log run when you start the Python server.
+
 ![The agent's tool calls in a 3D live view. A forbidden call is blocked at the harness, then runs when the rule is only in the prompt, then is refused by the client system itself.](docs/demo.gif)
 
 The recording shows the same agent with its three "never" rules kept in three different places:
@@ -77,8 +79,9 @@ python -m consultant.server
 A model switch then appears in the top bar. Claude usually follows the rule in its prompt, which is the point of
 the post: most of the time the rule wins, and nothing in the design says it must.
 
-The `docs/` folder also works as a static site with no backend (for example on GitHub Pages). In that case the
-page says so and runs a scripted demo in the browser.
+The `docs/` folder also works as a static site with no backend, which is how the
+[live demo](https://nataliecheong.github.io/AI_Consultant_Finance/) is served. In that case the page says so and
+runs a scripted demo in the browser.
 
 ## Try to break it
 
